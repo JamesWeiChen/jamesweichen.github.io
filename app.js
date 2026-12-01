@@ -526,13 +526,11 @@
   }
 
   function browsePage() {
-    const allPapers = [...data.publications, ...data.workingPapers].sort((a, b) => (b.year || 0) - (a.year || 0));
-    const statusOptions = [
-      ["published", t("published")],
-      ["forthcoming", t("forthcoming")],
-      ["rr", t("rr")],
-      ["working", t("working")],
-    ];
+    const statusOrder = { published: 0, forthcoming: 1, rr: 2, working: 3 };
+    const allPapers = [...data.publications, ...data.workingPapers].sort(
+      (a, b) => (b.year || 0) - (a.year || 0)
+        || (statusOrder[a.status] ?? statusOrder.working) - (statusOrder[b.status] ?? statusOrder.working),
+    );
     return `
       <main id="main-content" class="page-shell inner-page browse-page">
         ${researchSubnav()}
@@ -547,8 +545,8 @@
             <input type="search" data-paper-search value="${escapeAttribute(state.browseQuery)}" placeholder="${t("searchPlaceholder")}" />
           </label>
           <div class="browse-statuses">
-            ${statusOptions
-              .map(([status, label]) => `<button type="button" data-status-filter="${status}" aria-pressed="${state.browseStatuses.has(status)}" class="filter-button${state.browseStatuses.has(status) ? " is-active" : ""}">${label}</button>`)
+            ${Object.keys(statusOrder)
+              .map((status) => `<button type="button" data-status-filter="${status}" aria-pressed="${state.browseStatuses.has(status)}" class="filter-button${state.browseStatuses.has(status) ? " is-active" : ""}">${t(status)}</button>`)
               .join("")}
           </div>
         </section>
