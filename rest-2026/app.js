@@ -1,6 +1,6 @@
 'use strict';
 // Every schedule string is set with textContent; the program JSON is never inserted as HTML.
-const PROGRAM_URL = 'program.json';
+const PROGRAM_URL = 'program.json?v=1201';
 const PROGRAM_LINK = 'https://jamesweichen.github.io/rest-2026/program.json';
 
 const COPY = {
@@ -149,7 +149,7 @@ function dayLabel(day) {
 }
 function roomText(room) {
   if (lang !== 'en' || !room) return room;
-  const restRooms = {'農經大講堂': 'Agricultural Economics Auditorium', '農經二': 'Agricultural Economics Room 2', '農經三': 'Agricultural Economics Room 3', '一樓研討室': '1F Seminar Room', '二樓會議室': '2F Conference Room'};
+  const restRooms = {'農經大講堂': 'Agricultural Economics Auditorium', '農經二': 'Agricultural Economics Room 2', '農經三': 'Agricultural Economics Room 3', '系圖書館': 'Department Library', '一樓研討室': '1F Seminar Room', '二樓會議室': '2F Conference Room'};
   if (restRooms[room]) return restRooms[room];
   if (room === '中庭') return 'Courtyard';
   if (room === '成大校園') return 'NCKU campus';

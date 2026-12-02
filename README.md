@@ -127,43 +127,26 @@ Acadenda JSON structure as `tea-2026/`. Public URLs:
 - Acadenda import / QR target: https://jamesweichen.github.io/rest-2026/program.json
 - Snapshot of the organizer's source PDF: https://jamesweichen.github.io/rest-2026/source-program.pdf
 
-Source: the Rural Economics Society of Taiwan's announcement dated 23 November
-2026, for the 6 December meeting at NTU Agricultural Economics. The original
-announcement is retained in `conference.sourceURL`.
-`source-program.pdf` now preserves the user-supplied four-page 1123V4 PDF.
-The V4 update changes C4 discussant 李俊鴻 to 特聘教授兼永續發展中心主任
-and session G to 中文場. On 24 November, all 33 abstracts and author affiliations
-were checked against the latest supplied `2026年會_論文摘要集.docx`.
-Paper 28 now includes the full title ending 「：臺灣家庭收支調查之驗證」
-and coauthor 張國益 (國立中興大學應用經濟學系). Abstract 15 restores the
-full stop after 「借鏡」 and the Word paragraph structure. 李天裕 remains
-國立中興大學森林學系博士後研究員, consistent with the user's correction
-and the latest book. Schedule times and stable IDs are unchanged.
-The supplied book of abstracts is used to populate the JSON but is not published
-as a Word or abstract-PDF download. The current PDF URL is recorded in
-`conference.sourcePDFURL`; `conference.organizerSourcePDFURL` retains the original
-announcement’s PDF link as a historical source. Program version metadata stays
-in the JSON for maintenance; the public page omits version labels.
+The original organizer announcement is retained in `conference.sourceURL`.
+The supplied 1 December revision (`2026年會_議程_1201.pdf`) is mirrored at
+`source-program.pdf`. The update revises the opening speakers, adds three
+invited talk titles, separates lunch, the board meeting and the member meeting,
+and moves sessions D and F to the department library. The source PDF supplies
+session times, room assignments and discussant titles.
 
-The program has 18 sessions/activities: three keynotes, a forum and eight parallel
-paper sessions (33 research papers), opening remarks, photo, lunch/member meeting,
-break, closing, and dinner. There are 38 talk records including the two opening
-speakers and three keynotes. Source page numbers and stable IDs are retained.
-The PDF identifies the first author as presenter. Presenter affiliations follow
-the revised program / presenter lines in the abstract book; explicitly supplied
-coauthor affiliations come from the abstract book. Individual paper times,
-keynote titles, dinner end time, and venue maps are not supplied by the PDF.
-At the page author’s explicit instruction, each forum/parallel paper is assigned
-a 20-minute slot in source order. Three-paper sessions use the first 60 minutes
-of their 80-minute session. These assigned times are distinguished from the
-organizer’s session times in the page source note and each talk’s `timingSource`.
-The 1123V3 revision corrects the D2 title to 「臺灣進口啤酒市場需求體系評估」.
-All 33 research papers now have verbatim `abstract` strings from the supplied
-book, with `abstractSourceNumber` matching its numbered entries.
-The program PDF takes precedence for discussant titles. The latest abstract book
-now agrees with V4 on C4 (李俊鴻: 特聘教授兼永續發展中心主任), F2
-(孔維新: 副教授), and session G (中文場).
-Do not invent missing details or silently correct source titles.
+The program has 20 sessions and activities and 39 talk records, including
+33 papers, three opening remarks, and three invited talks. All 33 numbered
+abstracts were checked against the supplied `2026年會_論文摘要集.docx`.
+The Word file supplies abstracts and explicit coauthor affiliations.
+The PDF identifies the first author as presenter. The abstract book is kept
+out of the published files. The PDF supplies neither a dinner end time nor a
+venue map.
+
+At the page author’s explicit instruction, forum and parallel-session papers
+are assigned 20-minute slots in program order. Three-paper sessions use the
+first 60 minutes of their 80-minute session. The source note and each paper’s
+`timingSource` document these assigned times. Continuing sessions and talks
+retain their existing IDs.
 
 Validate with the adjacent Acadenda publishing toolkit:
 
