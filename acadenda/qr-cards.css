@@ -45,8 +45,23 @@
     align-items: center;
     min-height: 44px;
   }
-  .import-grid > .acadenda-android-beta { margin-top: 12px; }
 }
+
+@media (min-width: 760px) {
+  .import-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* The demo and standalone conference template use the same QR card without a grid. */
+[data-acadenda-android-download] .qr {
+  width: 184px;
+  max-width: 100%;
+  margin: 8px 0 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff;
+}
+[data-acadenda-android-download] .qr img { display: block; }
+[data-acadenda-android-download] .qr figcaption { color: #5f635b; font-size: .8rem; }
 
 /* The organizer demo has a second pair of program-download QR cards. */
 .guide-qr .qr-sample-code {

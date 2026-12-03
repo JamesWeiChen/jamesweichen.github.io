@@ -15,12 +15,12 @@ for extension in ("acadenda", "json"):
     code.make_image(fill_color="black", back_color="white").save(destination)
     print(url)
 
-# Shared Android testing link used by all conference companion pages.
-android_url = "https://play.google.com/apps/testing/org.acadenda.android"
+# Shared Google Play download QR for Acadenda.
+android_url = "https://play.google.com/store/apps/details?id=org.acadenda.android"
 android_code = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,
                              box_size=10, border=4)
 android_code.add_data(android_url)
 android_code.make(fit=True)
 android_code.make_image(fill_color="black", back_color="white").save(
-    ROOT / "acadenda/images/qr/android-beta.png")
+    ROOT / "acadenda/images/qr/android-google-play.png")
 print(android_url)

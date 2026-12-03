@@ -112,6 +112,7 @@
       beamerDescription: "A presenter for LaTeX Beamer PDFs. Keep your slides, private speaker notes, and next-slide preview on your iPad while the audience sees only the slides. Annotate with Apple Pencil, and use your iPhone as a remote.",
       acadendaDescription: "Turn a conference programme PDF into a schedule you can navigate. Explore sessions and speakers, find talks matched to your research interests, and keep notes with your agenda.",
       appStore: "Download on the App Store",
+      googlePlay: "Download on Google Play",
       attendeesTitle: "For attendees",
       attendeesText: "Turn your program PDF into a schedule in seven illustrated steps.",
       pdfImportGuide: "PDF import guide",
@@ -219,6 +220,7 @@
       beamerDescription: "專為 LaTeX Beamer PDF 設計的簡報工具。在 iPad 上查看投影片、私人講稿與下一張預覽，觀眾只會看到投影片；也可用 Apple Pencil 手寫標註，並以 iPhone 遙控簡報。",
       acadendaDescription: "把研討會議程 PDF 轉成方便瀏覽的行程。查看場次與講者、依研究興趣探索推薦演講，並在議程中整理筆記。",
       appStore: "前往 App Store 下載",
+      googlePlay: "前往 Google Play 下載",
       attendeesTitle: "給一般使用者",
       attendeesText: "跟著 7 個圖文步驟，把議程 PDF 變成行程。",
       pdfImportGuide: "查看 PDF 匯入教學",
@@ -765,6 +767,7 @@
         category: t("acadendaCategory"),
         description: t("acadendaDescription"),
         url: "https://apps.apple.com/tw/app/acadenda/id6812816802",
+        androidUrl: "https://play.google.com/store/apps/details?id=org.acadenda.android",
         className: "app-card-acadenda",
       },
     ];
@@ -785,7 +788,10 @@
               </div>
               <h2>${app.name}</h2>
               <p>${app.description}</p>
-              <a class="button-link app-download-button" href="${app.url}" target="_blank" rel="noreferrer">${t("appStore")} ↗</a>
+              <div class="app-download-links">
+                <a class="button-link app-download-button" href="${app.url}" target="_blank" rel="noreferrer">${t("appStore")} ↗</a>
+                ${app.androidUrl ? `<a class="button-link app-download-button" href="${app.androidUrl}" target="_blank" rel="noreferrer">${t("googlePlay")} ↗</a>` : ""}
+              </div>
               ${app.className === "app-card-beamer" ? `
         <div class="app-resources">
         <aside class="app-guide-panel beamer-demo-panel" aria-labelledby="beamer-demo-title">

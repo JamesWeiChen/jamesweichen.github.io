@@ -163,26 +163,17 @@ for nonblank string values; absent, null, or blank values show no control.
 Abstracts preserve line breaks, render as text (never HTML), and are included in
 paper search. No abstract text is inferred from paper titles or the source PDF.
 
-## Android beta on conference pages
+## Acadenda downloads on conference pages
 
-All conference companions (`tea-2026/`, `rest-2026/`, `na-esa-2026/`), the
-organizer demo, and the new-conference template share `acadenda/android-beta.js`
-and `acadenda/android-beta.css`. Add a `[data-acadenda-android-beta]` article
-where the Android sign-up/install instructions should appear. It follows the
-page's `lang` attribute and existing theme colors; the NA ESA page stays English.
+The conference companions, organizer demo, and conference template offer a
+Google Play download card and share `acadenda/android-download.js` for bilingual
+labels. The Android QR at `acadenda/images/qr/android-google-play.png` encodes
+`https://play.google.com/store/apps/details?id=org.acadenda.android`. Regenerate
+it with `python scripts/generate-acadenda-qr.py` (`qrcode[pil]`).
 
-The shared QR at `acadenda/images/qr/android-beta.png` encodes exactly:
-`https://play.google.com/apps/testing/org.acadenda.android`.
-Regenerate it with `python scripts/generate-acadenda-qr.py` (`qrcode[pil]`).
-It is for joining the Android test and following the Google Play installation
-link, not importing the conference JSON. The card explains using the same Google
-account, opting into testing, installing, and returning to import the program.
-
-Conference pages also share `acadenda/qr-cards.css`. Paired import / iOS cards
-share grid rows for headings, descriptions, QR frames, actions and link/status
-text. QR frames stretch to the same height without truncating translated
-captions. The organizer demo's two sample download cards use the same approach.
-Below the existing mobile breakpoints, cards stack in normal document order.
+Conference companions display the iOS, Android, and program-import QR cards
+together using `acadenda/qr-cards.css`. The Apps page links directly to the App
+Store and Google Play from the Acadenda card.
 
 The REST water-resources forum uses `kind: "session"`, independently of the
 eight `parallelSession` entries. The website gives it its own time block even

@@ -1326,7 +1326,10 @@ h3 {
   line-height: 1.65;
 }
 
-.app-card .button-link {
+.app-download-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: auto;
 }
 
@@ -2116,7 +2119,7 @@ h3 {
     align-items: start;
     row-gap: 0;
   }
-  .app-card > .button-link { margin-top: 0; justify-self: start; }
+  .app-download-links { margin-top: 0; }
 }
 
 .app-guide-panel {
